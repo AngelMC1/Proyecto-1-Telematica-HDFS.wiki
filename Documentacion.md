@@ -61,11 +61,29 @@ Cada componente puede ejecutarse en contenedores **Docker** o en máquinas virtu
 
 ![Estructura NameNode](https://github.com/user-attachments/assets/d2246bc1-d7c8-449c-9ec6-102de6746520)
 
+### Explicación del diagrama
+El **NameNode** está compuesto por cuatro módulos principales:  
+- **Autenticación:** gestiona el login de usuarios mediante `auth_manager.cpp` y genera tokens con `AUTH_SECRET`.  
+- **Gestión de metadatos:** mantiene la tabla de archivos, bloques y ubicaciones en DataNodes.  
+- **Endpoints REST:** permiten planificar subidas (`/files/plan`), confirmar (`/files/commit`), consultar (`/files/{filename}`, `/ls`) y eliminar.  
+- **Configuración:** variables de entorno que definen puertos, tamaño de bloque y DataNodes disponibles.  
+
+En conjunto, el NameNode actúa como cerebro del sistema, coordinando la ubicación de datos pero sin participar en la transferencia real de bloques.
+
 ---
 
 ## Estructura del DataNode
 
 ![Estructura DataNode](https://github.com/user-attachments/assets/64d79ecc-88e0-40f5-b123-61e414d06ad6)
+
+### Explicación del diagrama
+El **DataNode** contiene los módulos que permiten almacenar y servir bloques:  
+- **Almacenamiento de bloques:** guarda físicamente los bloques en el directorio definido por `STORAGE_PATH`.  
+- **Endpoints REST:** exponen operaciones para subir (`POST /blocks`), leer (`GET /blocks/{block_id}`) y borrar (`DELETE /blocks/{block_id}`).  
+- **Gestión de espacio:** controla el almacenamiento local y maneja errores de disco.  
+- **Configuración:** variables de entorno (`DN_HTTP_PORT`, `STORAGE_PATH`) ajustan el despliegue en Docker o Linux.  
+
+Cada DataNode es un trabajador independiente y escalable que se conecta al sistema a través del NameNode.
 
 ---
 
@@ -118,4 +136,3 @@ Autenticación básica con user/pass y generación de token (`AUTH_SECRET`).
 - Cada componente (NameNode y DataNodes) corre en su propio contenedor.  
 - `docker-compose.yaml` levanta un clúster local con 1 NameNode y 2 DataNodes.  
 - Es posible un despliegue **multi-host** (ejemplo: NameNode en una cuenta y DataNodes en otras).  
-
