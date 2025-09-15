@@ -22,7 +22,8 @@ Los DataNodes confirman cada bloque con un identificador (ETag).
 
 Despliegue: cada componente puede ejecutarse en contenedores Docker o en máquinas virtuales distintas. La configuración se maneja por variables de entorno (BLOCK_SIZE, AUTH_SECRET, NN_HTTP_PORT, DN_HTTP_PORT, STORAGE_PATH).
 
-
+**Estructura del NameNode**
 <img width="1030" height="428" alt="image" src="https://github.com/user-attachments/assets/d2246bc1-d7c8-449c-9ec6-102de6746520" />
 
+**Estructura del DataNode**
 ![Imagen de WhatsApp 2025-09-14 a las 22 01 15_e37f5516](https://github.com/user-attachments/assets/64d79ecc-88e0-40f5-b123-61e414d06ad6)
