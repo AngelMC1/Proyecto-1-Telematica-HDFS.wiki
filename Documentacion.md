@@ -89,14 +89,14 @@ Cada DataNode es un trabajador independiente y escalable que se conecta al siste
 
 ## Especificación de Protocolos y APIs
 
-### Cliente ↔ NameNode (REST)
+### Cliente ↔ NameNode (SOCKETS/JSON)
 - **POST /files/plan** → recibe `{filename, size, block_size}` y devuelve `{block_id, dn_url}` por cada bloque.  
 - **POST /files/commit** → confirma bloques subidos.  
 - **GET /files/{filename}** → devuelve metadatos para reconstrucción.  
 - **GET /ls** → lista archivos.  
 - **DELETE /files/{filename}** → elimina archivo.  
 
-### Cliente ↔ DataNode (REST)
+### Cliente ↔ DataNode (SOCKETS/JSON)
 - **POST /blocks** → subir bloque (headers `X-Block-Id`, `X-Filename`), responde con `ETag`.  
 - **GET /blocks/{block_id}** → devuelve bloque.  
 - **DELETE /blocks/{block_id}** → elimina bloque.  
