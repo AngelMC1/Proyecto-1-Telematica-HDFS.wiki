@@ -43,7 +43,7 @@ Con este diseño se resuelve la **fragmentación y distribución** de grandes vo
 ### Explicación del diagrama
 El diagrama muestra la arquitectura de **HDFS**:
 
-- **Cliente (CLI / scripts):** punto de entrada del usuario. Ejecuta las operaciones `put`, `get`, `ls`, `rm`, `mkdir`, `rmdir`. Se comunica mediante **HTTP/REST**.  
+- **Cliente (CLI / scripts):** punto de entrada del usuario. Ejecuta las operaciones `put`, `get`, `ls`, `rm`, `mkdir`, `rmdir`. Se comunica mediante **SOCKETS/JSON**.  
 - **NameNode (C++):** nodo maestro, encargado de autenticación y gestión de metadatos. Registra la ubicación de bloques y expone endpoints (`/files/plan`, `/files/commit`, `/files/{filename}`, `/ls`).  
 - **DataNodes (Java):** nodos trabajadores donde se almacenan los bloques. Cada uno expone `/blocks` para subir (PUT), descargar (GET) o eliminar (DELETE).  
 
