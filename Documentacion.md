@@ -1,9 +1,9 @@
-# Informe Técnico – GridDFS
+# Informe Técnico – HDFS
 
 ## Objetivo y Marco Teórico Breve
 
 ### Objetivo
-Diseñar e implementar un sistema de archivos distribuido minimalista (**GridDFS**) que permita almacenar y recuperar archivos grandes dividiéndolos en **bloques** distribuidos entre varios nodos de datos (**DataNodes**), bajo la coordinación de un nodo central de metadatos (**NameNode**).
+Diseñar e implementar un sistema de archivos distribuido minimalista (**HDFS**) que permita almacenar y recuperar archivos grandes dividiéndolos en **bloques** distribuidos entre varios nodos de datos (**DataNodes**), bajo la coordinación de un nodo central de metadatos (**NameNode**).
 
 ### Marco Teórico
 Los **DFS (Distributed File Systems)** permiten manejar archivos de forma transparente aunque estén repartidos en múltiples servidores.
@@ -22,7 +22,7 @@ Existen dos enfoques principales:
 ### Problema
 El almacenamiento de archivos grandes en un solo servidor genera cuellos de botella, problemas de escalabilidad y baja tolerancia a fallos.
 
-### Servicio (GridDFS)
+### Servicio (HDFS)
 - **Cliente** que ejecuta comandos (`put`, `get`, `ls`, `rm`, `mkdir`, `rmdir`).  
 - **NameNode** que mantiene la tabla de metadatos (qué bloques pertenecen a cada archivo y en qué DataNode están).  
 - **DataNodes** que almacenan físicamente los bloques.  
@@ -41,7 +41,7 @@ Con este diseño se resuelve la **fragmentación y distribución** de grandes vo
 ![Arquitectura GridDFS](https://github.com/user-attachments/assets/f8505592-08d0-40c9-9819-9c9f74536edb)
 
 ### Explicación del diagrama
-El diagrama muestra la arquitectura de **GridDFS**, un sistema de archivos distribuido minimalista inspirado en HDFS:
+El diagrama muestra la arquitectura de **HDFS**:
 
 - **Cliente (CLI / scripts):** punto de entrada del usuario. Ejecuta las operaciones `put`, `get`, `ls`, `rm`, `mkdir`, `rmdir`. Se comunica mediante **HTTP/REST**.  
 - **NameNode (C++):** nodo maestro, encargado de autenticación y gestión de metadatos. Registra la ubicación de bloques y expone endpoints (`/files/plan`, `/files/commit`, `/files/{filename}`, `/ls`).  
@@ -136,3 +136,11 @@ Autenticación básica con user/pass y generación de token (`AUTH_SECRET`).
 - Cada componente (NameNode y DataNodes) corre en su propio contenedor.  
 - `docker-compose.yaml` levanta un clúster local con 1 NameNode y 2 DataNodes.  
 - Es posible un despliegue **multi-host** (ejemplo: NameNode en una cuenta y DataNodes en otras).  
+
+
+
+**Link del Video**
+
+https://youtu.be/Ytn3HkJscSM
+
+
